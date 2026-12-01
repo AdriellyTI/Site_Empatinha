@@ -59,7 +59,7 @@
         <a href="index.html#animais">Animais</a>
         <a href="index.html#como-adotar">Como adotar</a>
         <a href="participe.html#ajudar">Ajudar</a>
-        <a class="pilula feedback" href="https://docs.google.com/forms/d/e/1FAIpQLSf1NjrPY8WldrFV4ZA5K9w8PcvAofZbInAGz90FWD04TyRKnA/viewform?usp=publish-editor" target="_blank" rel="noopener">Feedback</a>
+        <a class="pilula feedback" data-goatcounter-click="feedback" href="https://docs.google.com/forms/d/e/1FAIpQLSf1NjrPY8WldrFV4ZA5K9w8PcvAofZbInAGz90FWD04TyRKnA/viewform?usp=publish-editor" target="_blank" rel="noopener">Feedback</a>
         <a class="pilula" href="participe.html#adotar">Quero adotar</a>
       </nav>
     </header>
@@ -272,7 +272,7 @@
               <use href="#paw" />
             </svg></a>
           <a class="pilula verde" href="participe.html#ajudar">Quero ajudar</a>
-          <button type="button" class="pilula contorno" data-abrir-insta>Mais informações</button>
+          <button type="button" class="pilula contorno" data-abrir-insta data-goatcounter-click="mais-informacoes">Mais informações</button>
         </div>
       </section>
     </main>
@@ -301,6 +301,7 @@
       var enderecoSite = location.href.split('#')[0];
       cartoes.forEach(function (c) {
         if (c.hasAttribute('data-adotado')) return;
+        c.querySelector('.pilula').dataset.goatcounterClick = 'quero-adotar-' + c.id;
         var nome = c.querySelector('h3').textContent.trim();
         var texto = 'Conheça ' + nome + ', que espera por um lar na UFAM 🐾 ' + enderecoSite + '#' + c.id;
         var link = document.createElement('a');
@@ -309,6 +310,7 @@
         link.target = '_blank';
         link.rel = 'noopener';
         link.textContent = 'Compartilhar no WhatsApp';
+        link.dataset.goatcounterClick = 'compartilhar-' + c.id;
         c.appendChild(link);
       });
 
@@ -338,7 +340,7 @@
     </script>
     <footer class="rodape">
       <span>Empatinha · Projeto de extensão – Ciência da Computação, UFAM</span>
-      <span>Dados e fotos com autorização dos grupos voluntários · <button type="button" class="rodape-link" data-abrir-insta>Instagram</button></span>
+      <span>Dados e fotos com autorização dos grupos voluntários · <button type="button" class="rodape-link" data-abrir-insta data-goatcounter-click="instagram-rodape">Instagram</button></span>
     </footer>
   </div>
 <dialog class="popup" id="popup-insta" aria-labelledby="popup-insta-titulo">
@@ -346,8 +348,8 @@
   <h2 id="popup-insta-titulo">Conheça os grupos</h2>
   <p>Acompanhe o dia a dia dos animais no Instagram de cada grupo voluntário.</p>
   <div class="popup-links">
-    <a class="pilula" href="https://www.instagram.com/projetonaufragos" target="_blank" rel="noopener">Náufragos <small>setor sul</small></a>
-    <a class="pilula verde" href="https://www.instagram.com/patinhasunidas.ufam/" target="_blank" rel="noopener">Patinhas Unidas <small>setor norte</small></a>
+    <a class="pilula" href="https://www.instagram.com/projetonaufragos" target="_blank" rel="noopener" data-goatcounter-click="instagram-naufragos">Náufragos <small>setor sul</small></a>
+    <a class="pilula verde" href="https://www.instagram.com/patinhasunidas.ufam/" target="_blank" rel="noopener" data-goatcounter-click="instagram-patinhas-unidas">Patinhas Unidas <small>setor norte</small></a>
   </div>
 </dialog>
 <script>
@@ -361,6 +363,10 @@
     popup.addEventListener('click', function (e) { if (e.target === popup) popup.close(); });
   })();
 </script>
+<!-- Contador de visitas (GoatCounter): painel em https://empatinha.goatcounter.com/
+     Cliques em botões com data-goatcounter-click aparecem no painel como eventos. -->
+<script data-goatcounter="https://empatinha.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
 </body>
 
 </html>
