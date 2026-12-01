@@ -7,6 +7,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Veja como adotar um animal do campus da UFAM ou ajudar os grupos voluntários Náufragos e Patinhas Unidas.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Empatinha">
+  <meta property="og:title" content="Empatinha – Adote ou ajude">
+  <meta property="og:description" content="Veja como adotar um animal do campus da UFAM ou ajudar os grupos voluntários Náufragos e Patinhas Unidas.">
+  <meta property="og:url" content="https://adriellyti.github.io/Site_Empatinha/participe.html">
+  <meta property="og:image" content="https://adriellyti.github.io/Site_Empatinha/img/chico.jpeg">
+  <meta property="og:image:alt" content="Chico, cão branco e caramelo, um dos animais para adoção">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#bd2a6b">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -34,6 +46,7 @@
     <a href="index.html#animais">Animais</a>
     <a href="index.html#como-adotar">Como adotar</a>
     <a href="participe.html#ajudar">Ajudar</a>
+    <a class="pilula feedback" href="https://docs.google.com/forms/d/e/1FAIpQLSf1NjrPY8WldrFV4ZA5K9w8PcvAofZbInAGz90FWD04TyRKnA/viewform?usp=publish-editor" target="_blank" rel="noopener">Feedback</a>
     <a class="pilula" href="participe.html#adotar">Quero adotar</a>
   </nav>
 </header>
@@ -69,12 +82,12 @@
     Os grupos são voluntários, atuam apenas dentro da UFAM e <strong>não fazem resgate</strong>.
   </div>
 
-  <p style="margin-top:22px"><a class="pilula contorno" href="https://www.instagram.com/projetonaufragos" target="_blank" rel="noopener">Mais informações</a></p>
+  <p style="margin-top:22px"><button type="button" class="pilula contorno" data-abrir-insta>Mais informações</button></p>
 </section>
 </main>
 <footer class="rodape">
   <span>Empatinha · Projeto de extensão – Ciência da Computação, UFAM</span>
-  <span>Dados e fotos com autorização dos grupos voluntários · <a href="https://www.instagram.com/projetonaufragos" target="_blank" rel="noopener">Instagram</a></span>
+  <span>Dados e fotos com autorização dos grupos voluntários · <button type="button" class="rodape-link" data-abrir-insta>Instagram</button></span>
 </footer>
 </div>
 <script>
@@ -91,6 +104,26 @@
       navegacao.classList.remove('aberto');
     });
   });
+</script>
+<dialog class="popup" id="popup-insta" aria-labelledby="popup-insta-titulo">
+  <button type="button" class="popup-fechar" aria-label="Fechar">&times;</button>
+  <h2 id="popup-insta-titulo">Conheça os grupos</h2>
+  <p>Acompanhe o dia a dia dos animais no Instagram de cada grupo voluntário.</p>
+  <div class="popup-links">
+    <a class="pilula" href="https://www.instagram.com/projetonaufragos" target="_blank" rel="noopener">Náufragos <small>setor sul</small></a>
+    <a class="pilula verde" href="https://www.instagram.com/patinhasunidas.ufam/" target="_blank" rel="noopener">Patinhas Unidas <small>setor norte</small></a>
+  </div>
+</dialog>
+<script>
+  (function () {
+    var popup = document.getElementById('popup-insta');
+    document.querySelectorAll('[data-abrir-insta]').forEach(function (b) {
+      b.addEventListener('click', function () { popup.showModal(); });
+    });
+    popup.querySelector('.popup-fechar').addEventListener('click', function () { popup.close(); });
+    // clicar fora da caixa fecha
+    popup.addEventListener('click', function (e) { if (e.target === popup) popup.close(); });
+  })();
 </script>
 </body>
 </html>

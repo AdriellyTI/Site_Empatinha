@@ -1,9 +1,9 @@
 :root {
   --rosa: #ff74b6;
-  --rosa-forte: #c92f73;
+  --rosa-forte: #bd2a6b;
   --rosa-suave: #fdeaf3;
   --rosa-borda: #e5a1c1;
-  --verde: #58791b;
+  --verde: #52711a;
   --verde-claro: #91af45;
   --cinza: #edf0e9;
   --cinza-suave: #f3f4f1;
@@ -225,6 +225,32 @@ a {
 
 .pilula.contorno:hover {
   background: #fff0f7;
+}
+
+/* botão de feedback (período de teste do MVP): pisca trocando de cor */
+.pilula.feedback {
+  animation: feedback-cores 1.4s linear infinite;
+}
+
+.topo nav a.pilula.feedback:hover {
+  animation-play-state: paused;
+}
+
+@keyframes feedback-cores {
+  0%, 100% { background: var(--verde); transform: scale(1); }
+  14% { background: var(--rosa-forte); transform: scale(1.08); }
+  28% { background: #7a4fd0; transform: scale(1); }
+  42% { background: #2470c4; transform: scale(1.08); }
+  57% { background: #0d7d74; transform: scale(1); }
+  71% { background: #c04d00; transform: scale(1.08); }
+  85% { background: #d62f4b; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pilula.feedback {
+    animation: none;
+    background: var(--verde);
+  }
 }
 
 /* ---------- hero ---------- */
@@ -625,18 +651,29 @@ a {
   position: relative;
 }
 
-.passo .wavy {
-  aspect-ratio: 1 / .92;
-  background: #ddd;
+.passo-icone {
+  display: grid;
+  place-items: center;
+  height: 170px;
   margin-bottom: 14px;
-  border-radius: 18px;
-  clip-path: none;
+  border-radius: 28px;
+  background: #fff0f7;
+  color: var(--rosa-forte);
 }
 
-.passo .wavy img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.passo-icone.verde {
+  background: #dcebc0;
+  color: var(--verde);
+}
+
+.passo-icone svg {
+  width: 84px;
+  height: 84px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .passo .num {
@@ -782,7 +819,7 @@ a {
   font-family: var(--fonte-titulo);
   font-size: clamp(1.8rem, 4.5vw, 3rem);
   line-height: 1.1;
-  color: var(--verde-claro);
+  color: var(--verde);
 }
 
 .titulo-pagina p {
@@ -805,6 +842,133 @@ a {
 .rodape a {
   color: var(--rosa-forte);
   font-weight: 700;
+}
+
+/* ---------- pop-up "Mais informações" ---------- */
+.popup {
+  width: min(420px, calc(100% - 32px));
+  padding: 32px 28px 28px;
+  border: 4px solid #ffb3d6;
+  border-radius: 28px;
+  background: #fff;
+  color: var(--texto);
+  text-align: center;
+}
+
+.popup::backdrop {
+  background: rgba(29, 29, 29, .45);
+}
+
+.popup h2 {
+  margin: 0 0 8px;
+  font-family: var(--fonte-titulo);
+  font-size: 1.4rem;
+  color: var(--verde);
+}
+
+.popup p {
+  margin: 0 0 20px;
+}
+
+.popup-links {
+  display: grid;
+  gap: 12px;
+}
+
+.popup-links .pilula {
+  padding: 14px 22px;
+  font-size: 1rem;
+}
+
+.popup-links small {
+  font-family: var(--fonte-texto);
+  font-weight: 600;
+  font-size: .78rem;
+  opacity: .9;
+}
+
+.popup-fechar {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cinza);
+  color: var(--texto);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.popup-fechar:hover {
+  background: #fff0f7;
+  color: var(--rosa-forte);
+}
+
+/* ---------- compartilhar e adotados ---------- */
+.animal .compartilhar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+  min-height: 40px;
+  border-radius: 999px;
+  color: var(--verde);
+  font-size: .82rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 2px var(--verde);
+}
+
+.animal .compartilhar::before {
+  content: "";
+  width: 1.1em;
+  height: 1.1em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18 8a3 3 0 1 0-2.8-4l-7.400 4.100a3 3 0 1 0 0 3.800l7.400 4.100A3 3 0 1 0 16 14l-7.300-4a3 3 0 0 0 0-.2l7.300-4A3 3 0 0 0 18 8z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18 8a3 3 0 1 0-2.8-4l-7.400 4.100a3 3 0 1 0 0 3.800l7.400 4.100A3 3 0 1 0 16 14l-7.300-4a3 3 0 0 0 0-.2l7.300-4A3 3 0 0 0 18 8z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.animal .compartilhar:hover {
+  background: #eef5e0;
+}
+
+.animal[data-adotado] .moldura {
+  position: relative;
+}
+
+.animal[data-adotado] .moldura img {
+  filter: saturate(.75);
+}
+
+.animal[data-adotado] .moldura::after {
+  content: "Adotado! 🎉";
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%) rotate(-3deg);
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: var(--verde);
+  color: #fff;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: .95rem;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .2);
+}
+
+.animal[data-adotado] > .pilula {
+  display: none;
+}
+
+.animal[data-adotado] .nota::after {
+  content: " Já encontrou uma família!";
+  font-weight: 700;
+  color: var(--verde);
 }
 
 /* ---------- celular ---------- */
@@ -832,8 +996,8 @@ a {
     grid-template-columns: 1fr;
   }
 
-  .passo .wavy {
-    max-width: 360px;
+  .passo-icone {
+    height: 140px;
   }
 }
 
@@ -910,4 +1074,14 @@ a {
   .botoes .pilula {
     width: 100%;
   }
+}
+.rodape-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--rosa-forte);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
 }

@@ -10,6 +10,18 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@500;700&family=Nunito:wght@400;600;700&display=swap"
     rel="stylesheet">
+  <meta name="description" content="Cães e gatos cuidados por voluntárias da UFAM esperam por uma família. Conheça cada um, adote ou ajude.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Empatinha">
+  <meta property="og:title" content="Empatinha – Animais para adoção na UFAM">
+  <meta property="og:description" content="Cães e gatos cuidados por voluntárias da UFAM esperam por uma família. Conheça cada um, adote ou ajude.">
+  <meta property="og:url" content="https://adriellyti.github.io/Site_Empatinha/">
+  <meta property="og:image" content="https://adriellyti.github.io/Site_Empatinha/img/chico.jpeg">
+  <meta property="og:image:alt" content="Chico, cão branco e caramelo, um dos animais para adoção">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#bd2a6b">
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -47,6 +59,7 @@
         <a href="index.html#animais">Animais</a>
         <a href="index.html#como-adotar">Como adotar</a>
         <a href="participe.html#ajudar">Ajudar</a>
+        <a class="pilula feedback" href="https://docs.google.com/forms/d/e/1FAIpQLSf1NjrPY8WldrFV4ZA5K9w8PcvAofZbInAGz90FWD04TyRKnA/viewform?usp=publish-editor" target="_blank" rel="noopener">Feedback</a>
         <a class="pilula" href="participe.html#adotar">Quero adotar</a>
       </nav>
     </header>
@@ -60,7 +73,7 @@
           <div class="numeros">
             <div><strong>2</strong><span>grupos voluntários</span></div>
             <div><strong>2</strong><span>setores do campus</span></div>
-            <div><strong>4</strong><span>amigos esperando um lar</span></div>
+            <div><strong>3</strong><span>amigos esperando um lar</span></div>
           </div>
           <a class="pilula larga" href="#animais">Conheça os animais <span aria-hidden="true">→</span></a>
         </div>
@@ -69,8 +82,6 @@
             alt="Chico, cão branco e caramelo, sorrindo com a língua de fora">
           <img class="hero-slide" src="img/amendoim.jpeg"
             alt="Amendoim, cão marrom no corredor do campus">
-          <img class="hero-slide" src="img/resenhax.webp"
-            alt="Resenhax, cão adulto aguardando adoção">
         </div>
       </section>
 
@@ -84,13 +95,16 @@
           <button type="button" data-filtro="cão" aria-pressed="false">Cães</button>
           <button type="button" data-filtro="gato" aria-pressed="false">Gatos</button>
         </div>
-        <p class="resultado-filtro" aria-live="polite">4 animais disponíveis</p>
+        <p class="resultado-filtro" aria-live="polite">3 animais disponíveis</p>
 
         <!-- DADOS DE EXEMPLO: substituir pelos animais reais com autorização das voluntárias.
        Para adicionar um animal, copie um <article> inteiro. Foto em img/nome.jpeg (sem acento no nome do arquivo).
-       data-especie deve ser "cão" ou "gato". -->
+       data-especie deve ser "cão" ou "gato".
+       Quando um animal for ADOTADO, não apague o card: acrescente data-adotado no <article>,
+       ex.: <article class="animal" data-especie="cão" data-adotado>. Ele ganha o selo "Adotado!"
+       e sai da contagem de disponíveis. O botão de compartilhar no WhatsApp é criado sozinho. -->
         <div class="animais">
-          <article class="animal" data-especie="cão">
+          <article class="animal" id="amendoim" data-especie="cão">
             <div class="animal-cabecalho">
               <h3>Amendoim</h3>
               <span class="badge-especie">Cão</span>
@@ -124,7 +138,7 @@
               </svg></a>
           </article>
 
-          <article class="animal" data-especie="gato">
+          <article class="animal" id="sebastiao" data-especie="gato">
             <div class="animal-cabecalho">
               <h3>Sebastião</h3>
               <span class="badge-especie">Gato</span>
@@ -158,7 +172,7 @@
               </svg></a>
           </article>
 
-          <article class="animal" data-especie="cão">
+          <article class="animal" id="chico" data-especie="cão">
             <div class="animal-cabecalho">
               <h3>Chico</h3>
               <span class="badge-especie">Cão</span>
@@ -188,39 +202,6 @@
             </dl>
             <p class="nota">Alegre e amigável. Abandonado no campus. Responsável: Patinhas Unidas.</p>
             <a class="pilula" href="participe.html#adotar">Quero adotar o Chico <svg class="paw" aria-hidden="true">
-                <use href="#paw" />
-              </svg></a>
-          </article>
-
-          <article class="animal" data-especie="cão">
-            <div class="animal-cabecalho">
-              <h3>Resenhax</h3>
-              <span class="badge-especie">Cão</span>
-            </div>
-            <div class="moldura"><img src="img/resenhax.webp" alt="Foto do Resenhax"></div>
-            <div class="tags" aria-label="Características">
-              <span>Castrado</span><span>Vacinado</span><span>Enérgico</span>
-            </div>
-            <dl>
-              <div>
-                <dt>Espécie</dt>
-                <dd>Cão, macho</dd>
-              </div>
-              <div>
-                <dt>Idade</dt>
-                <dd>Adulto</dd>
-              </div>
-              <div>
-                <dt>Setor</dt>
-                <dd>Sul</dd>
-              </div>
-              <div>
-                <dt>Castrado e vacinado</dt>
-                <dd>Sim</dd>
-              </div>
-            </dl>
-            <p class="nota">Muito energético. Vive no campus, aguardando lar. Responsável: Náufragos.</p>
-            <a class="pilula" href="participe.html#adotar">Quero adotar o Resenhax <svg class="paw" aria-hidden="true">
                 <use href="#paw" />
               </svg></a>
           </article>
@@ -262,19 +243,19 @@
         <div class="passos">
           <div class="passo">
             <span class="num">1</span>
-            <div class="wavy"><img src="img/chico.jpeg" alt="" style="object-position: 60% 40%"></div>
+            <div class="passo-icone" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="10" y="8" width="28" height="34" rx="4"/><path d="M18 8V5.5h12V8"/><path d="M16 19l2.5 2.5L23 17"/><path d="M27 19h6"/><path d="M16 29l2.5 2.5L23 27"/><path d="M27 29h6"/></svg></div>
             <h3>Formulário</h3>
             <p>Você preenche o formulário de interesse e conta um pouco sobre você.</p>
           </div>
           <div class="passo">
             <span class="num">2</span>
-            <div class="wavy"><img src="img/sebastiao.jpeg" alt="" style="object-position: 82% 60%"></div>
+            <div class="passo-icone verde" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 10h22a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H15l-6 5v-5H6a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z"/><path d="M35 18h7a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-2v5l-6-5H23a3 3 0 0 1-3-3v-1"/><path d="M11 18.5h14M11 23h9"/></svg></div>
             <h3>Conversa</h3>
             <p>As voluntárias entram em contato e fazem uma entrevista com você.</p>
           </div>
           <div class="passo">
             <span class="num">3</span>
-            <div class="wavy"><img src="img/amendoim.jpeg" alt="" style="object-position: 40% 75%"></div>
+            <div class="passo-icone" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M5 22L24 7l19 15"/><path d="M10 18v23h28V18"/><path d="M24 36s-7-4.200-7-9a3.800 3.800 0 0 1 7-2 3.800 3.800 0 0 1 7 2c0 4.800-7 9-7 9z"/></svg></div>
             <h3>Novo lar</h3>
             <p>Você envia fotos de onde o animal vai morar. Se estiver tudo certo, ele é entregue e você assina o termo
               de responsabilidade.</p>
@@ -291,8 +272,7 @@
               <use href="#paw" />
             </svg></a>
           <a class="pilula verde" href="participe.html#ajudar">Quero ajudar</a>
-          <a class="pilula contorno" href="https://www.instagram.com/projetonaufragos" target="_blank"
-            rel="noopener">Mais informações</a>
+          <button type="button" class="pilula contorno" data-abrir-insta>Mais informações</button>
         </div>
       </section>
     </main>
@@ -306,9 +286,30 @@
           var f = b.dataset.filtro;
           botoes.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
           cartoes.forEach(function (c) { c.hidden = !(f === 'todos' || c.dataset.especie === f); });
-          var visiveis = Array.from(cartoes).filter(function (c) { return !c.hidden; }).length;
-          resultado.textContent = visiveis === 1 ? '1 animal disponível' : visiveis + ' animais disponíveis';
+          atualizarContagem();
         });
+      });
+
+      // conta só os visíveis que ainda não foram adotados
+      function atualizarContagem() {
+        var n = Array.from(cartoes).filter(function (c) { return !c.hidden && !c.hasAttribute('data-adotado'); }).length;
+        resultado.textContent = n === 1 ? '1 animal disponível' : n + ' animais disponíveis';
+      }
+      atualizarContagem();
+
+      // botão "Compartilhar no WhatsApp" em cada card
+      var enderecoSite = location.href.split('#')[0];
+      cartoes.forEach(function (c) {
+        if (c.hasAttribute('data-adotado')) return;
+        var nome = c.querySelector('h3').textContent.trim();
+        var texto = 'Conheça ' + nome + ', que espera por um lar na UFAM 🐾 ' + enderecoSite + '#' + c.id;
+        var link = document.createElement('a');
+        link.className = 'compartilhar';
+        link.href = 'https://wa.me/?text=' + encodeURIComponent(texto);
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = 'Compartilhar no WhatsApp';
+        c.appendChild(link);
       });
 
       var menuBotao = document.querySelector('.menu-mobile');
@@ -337,10 +338,29 @@
     </script>
     <footer class="rodape">
       <span>Empatinha · Projeto de extensão – Ciência da Computação, UFAM</span>
-      <span>Dados e fotos com autorização dos grupos voluntários · <a href="https://www.instagram.com/projetonaufragos"
-          target="_blank" rel="noopener">Instagram</a></span>
+      <span>Dados e fotos com autorização dos grupos voluntários · <button type="button" class="rodape-link" data-abrir-insta>Instagram</button></span>
     </footer>
   </div>
+<dialog class="popup" id="popup-insta" aria-labelledby="popup-insta-titulo">
+  <button type="button" class="popup-fechar" aria-label="Fechar">&times;</button>
+  <h2 id="popup-insta-titulo">Conheça os grupos</h2>
+  <p>Acompanhe o dia a dia dos animais no Instagram de cada grupo voluntário.</p>
+  <div class="popup-links">
+    <a class="pilula" href="https://www.instagram.com/projetonaufragos" target="_blank" rel="noopener">Náufragos <small>setor sul</small></a>
+    <a class="pilula verde" href="https://www.instagram.com/patinhasunidas.ufam/" target="_blank" rel="noopener">Patinhas Unidas <small>setor norte</small></a>
+  </div>
+</dialog>
+<script>
+  (function () {
+    var popup = document.getElementById('popup-insta');
+    document.querySelectorAll('[data-abrir-insta]').forEach(function (b) {
+      b.addEventListener('click', function () { popup.showModal(); });
+    });
+    popup.querySelector('.popup-fechar').addEventListener('click', function () { popup.close(); });
+    // clicar fora da caixa fecha
+    popup.addEventListener('click', function (e) { if (e.target === popup) popup.close(); });
+  })();
+</script>
 </body>
 
 </html>
