@@ -360,7 +360,7 @@ a {
   object-fit: cover;
   opacity: 0;
   transform: scale(1.025);
-  transition: opacity .8s ease, transform 4.8s ease;
+  transition: opacity .6s ease, transform 3s ease;
 }
 
 .hero-foto .hero-slide.ativa {
@@ -373,7 +373,7 @@ a {
 }
 
 .hero-foto .hero-slide:nth-child(2) {
-  object-position: 40% 75%;
+  object-position: 50% 68%;
 }
 
 .hero-foto .hero-slide:nth-child(3) {
