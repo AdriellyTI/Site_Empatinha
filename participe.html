@@ -25,7 +25,11 @@
 <div class="pagina">
 <header class="topo">
   <a class="logo" href="index.html"><svg class="paw" aria-hidden="true"><use href="#paw"/></svg>Empatinha</a>
-  <nav aria-label="Principal">
+  <button class="menu-mobile" type="button" aria-expanded="false" aria-controls="navegacao-principal">
+    <span></span><span></span><span></span>
+    <span class="sr-only">Abrir menu</span>
+  </button>
+  <nav id="navegacao-principal" aria-label="Principal">
     <a href="index.html#sobre">Sobre</a>
     <a href="index.html#animais">Animais</a>
     <a href="index.html#como-adotar">Como adotar</a>
@@ -73,5 +77,20 @@
   <span>Dados e fotos com autorização dos grupos voluntários · <a href="https://www.instagram.com/projetonaufragos" target="_blank" rel="noopener">Instagram</a></span>
 </footer>
 </div>
+<script>
+  var menuBotao = document.querySelector('.menu-mobile');
+  var navegacao = document.querySelector('#navegacao-principal');
+  menuBotao.addEventListener('click', function () {
+    var aberto = menuBotao.getAttribute('aria-expanded') === 'true';
+    menuBotao.setAttribute('aria-expanded', String(!aberto));
+    navegacao.classList.toggle('aberto', !aberto);
+  });
+  navegacao.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      menuBotao.setAttribute('aria-expanded', 'false');
+      navegacao.classList.remove('aberto');
+    });
+  });
+</script>
 </body>
 </html>

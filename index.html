@@ -35,7 +35,11 @@
       <a class="logo" href="index.html"><svg class="paw" aria-hidden="true">
           <use href="#paw" />
         </svg>Empatinha</a>
-      <nav aria-label="Principal">
+      <button class="menu-mobile" type="button" aria-expanded="false" aria-controls="navegacao-principal">
+        <span></span><span></span><span></span>
+        <span class="sr-only">Abrir menu</span>
+      </button>
+      <nav id="navegacao-principal" aria-label="Principal">
         <a href="index.html#sobre">Sobre</a>
         <a href="index.html#animais">Animais</a>
         <a href="index.html#como-adotar">Como adotar</a>
@@ -45,47 +49,20 @@
     </header>
     <main>
       <section class="miolo hero">
-        <div>
-          <h1 class="wordmark" aria-label="Empatinha">EMP<svg class="paw" aria-hidden="true">
-              <use href="#paw" />
-            </svg>TINHA</h1>
-          <h2>Cada patinha merece um lar</h2>
-          <p>Cães e gatos cuidados por voluntárias da UFAM esperam por uma família. Conheça cada um deles, adote ou
-            ajude quem já está no campus.</p>
+        <div class="hero-conteudo">
+          <span class="etiqueta"><svg class="paw" aria-hidden="true"><use href="#paw" /></svg> Adoção responsável na UFAM</span>
+          <h1>Um lar muda tudo.</h1>
+          <h2>Conheça quem espera por você.</h2>
+          <p>Animais cuidados por voluntárias da UFAM estão esperando por uma nova família.</p>
           <div class="numeros">
-            <div><strong>2</strong><span>grupos voluntários cuidam dos animais</span></div>
-            <div><strong>2</strong><span>setores do campus: norte e sul</span></div>
+            <div><strong>2</strong><span>grupos voluntários</span></div>
+            <div><strong>2</strong><span>setores do campus</span></div>
             <div><strong>4</strong><span>amigos esperando um lar</span></div>
           </div>
-          <a class="pilula larga" href="participe.html#adotar">Quero adotar <svg class="paw" aria-hidden="true">
-              <use href="#paw" />
-            </svg></a>
+          <a class="pilula larga" href="#animais">Conheça os animais <span aria-hidden="true">→</span></a>
         </div>
-        <div class="hero-foto wavy">
+        <div class="hero-foto">
           <img src="img/chico.jpeg" alt="Chico, cão branco e caramelo, sorrindo com a língua de fora">
-        </div>
-      </section>
-
-      <section class="miolo secao" id="sobre">
-        <h2><svg class="paw" aria-hidden="true">
-            <use href="#paw" />
-          </svg>Sobre nós</h2>
-        <div class="sobre">
-          <div class="sobre-fotos">
-            <div class="wavy"><img src="img/amendoim.jpeg" alt="Amendoim, cão marrom no corredor do campus"
-                style="object-position: 40% 75%"></div>
-            <div class="wavy"><img src="img/sebastiao.jpeg" alt="Sebastião, gato preto e branco sentado numa escada"
-                style="object-position: 82% 60%"></div>
-            <div class="wavy"><img src="img/chico.jpeg" alt="Chico, cão branco e caramelo"
-                style="object-position: 60% 40%"></div>
-          </div>
-          <div>
-            <p><span class="rosa">Somos o Empatinha</span>, projeto de extensão do curso de Ciência da Computação da
-              UFAM que dá visibilidade aos animais cuidados pelos grupos voluntários <strong>Náufragos</strong> (setor
-              sul) e <strong>Patinhas Unidas</strong> (setor norte).</p>
-            <p>Aqui você encontra a ficha de cada animal e defende a <span class="verdetxt">adoção responsável</span>:
-              entrevista, fotos do novo lar e termo de responsabilidade.</p>
-          </div>
         </div>
       </section>
 
@@ -99,14 +76,21 @@
           <button type="button" data-filtro="cão" aria-pressed="false">Cães</button>
           <button type="button" data-filtro="gato" aria-pressed="false">Gatos</button>
         </div>
+        <p class="resultado-filtro" aria-live="polite">4 animais disponíveis</p>
 
         <!-- DADOS DE EXEMPLO: substituir pelos animais reais com autorização das voluntárias.
        Para adicionar um animal, copie um <article> inteiro. Foto em img/nome.jpeg (sem acento no nome do arquivo).
        data-especie deve ser "cão" ou "gato". -->
         <div class="animais">
           <article class="animal" data-especie="cão">
-            <h3>Amendoim</h3>
+            <div class="animal-cabecalho">
+              <h3>Amendoim</h3>
+              <span class="badge-especie">Cão</span>
+            </div>
             <div class="moldura"><img src="img/amendoim.jpeg" alt="Foto do Amendoim" style="object-position: 40% 75%">
+            </div>
+            <div class="tags" aria-label="Características">
+              <span>Castrado</span><span>Vacinado</span><span>Sociável</span>
             </div>
             <dl>
               <div>
@@ -133,9 +117,15 @@
           </article>
 
           <article class="animal" data-especie="gato">
-            <h3>Sebastião</h3>
+            <div class="animal-cabecalho">
+              <h3>Sebastião</h3>
+              <span class="badge-especie">Gato</span>
+            </div>
             <div class="moldura"><img src="img/sebastiao.jpeg" alt="Foto do Sebastião, gato preto e branco"
                 style="object-position: 82% 60%"></div>
+            <div class="tags" aria-label="Características">
+              <span>Castrado</span><span>Vacinado</span><span>Calmo</span>
+            </div>
             <dl>
               <div>
                 <dt>Espécie</dt>
@@ -161,9 +151,15 @@
           </article>
 
           <article class="animal" data-especie="cão">
-            <h3>Chico</h3>
+            <div class="animal-cabecalho">
+              <h3>Chico</h3>
+              <span class="badge-especie">Cão</span>
+            </div>
             <div class="moldura"><img src="img/chico.jpeg" alt="Foto do Chico, cão branco e caramelo"
                 style="object-position: 60% 40%"></div>
+            <div class="tags" aria-label="Características">
+              <span>Castrado</span><span>Vacinado</span><span>Amigável</span>
+            </div>
             <dl>
               <div>
                 <dt>Espécie</dt>
@@ -189,8 +185,14 @@
           </article>
 
           <article class="animal" data-especie="cão">
-            <h3>Resenhax</h3>
+            <div class="animal-cabecalho">
+              <h3>Resenhax</h3>
+              <span class="badge-especie">Cão</span>
+            </div>
             <div class="moldura"><img src="img/resenhax.webp" alt="Foto do Resenhax"></div>
+            <div class="tags" aria-label="Características">
+              <span>Castrado</span><span>Vacinado</span><span>Enérgico</span>
+            </div>
             <dl>
               <div>
                 <dt>Espécie</dt>
@@ -222,10 +224,33 @@
             uma vez.</span></p>
       </section>
 
+      <section class="miolo secao" id="sobre">
+        <h2><svg class="paw" aria-hidden="true">
+            <use href="#paw" />
+          </svg>Sobre o Empatinha</h2>
+        <div class="sobre">
+          <div class="sobre-fotos">
+            <div><img src="img/amendoim.jpeg" alt="Amendoim, cão marrom no corredor do campus"
+                style="object-position: 40% 75%"></div>
+            <div><img src="img/sebastiao.jpeg" alt="Sebastião, gato preto e branco sentado numa escada"
+                style="object-position: 82% 60%"></div>
+            <div><img src="img/chico.jpeg" alt="Chico, cão branco e caramelo"
+                style="object-position: 60% 40%"></div>
+          </div>
+          <div>
+            <p><span class="rosa">Somos o Empatinha</span>, projeto de extensão do curso de Ciência da Computação da
+              UFAM que dá visibilidade aos animais cuidados pelos grupos voluntários <strong>Náufragos</strong> (setor
+              sul) e <strong>Patinhas Unidas</strong> (setor norte).</p>
+            <p>Defendemos a <span class="verdetxt">adoção responsável</span>, com entrevista, avaliação do novo lar e
+              termo de responsabilidade.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="miolo secao" id="como-adotar">
         <h2><svg class="paw" aria-hidden="true">
             <use href="#paw" />
-          </svg>Como adotar</h2>
+          </svg>Como funciona a adoção</h2>
         <div class="passos">
           <div class="passo">
             <span class="num">1</span>
@@ -267,11 +292,28 @@
     <script>
       var botoes = document.querySelectorAll('.filtros button');
       var cartoes = document.querySelectorAll('.animal');
+      var resultado = document.querySelector('.resultado-filtro');
       botoes.forEach(function (b) {
         b.addEventListener('click', function () {
           var f = b.dataset.filtro;
           botoes.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
           cartoes.forEach(function (c) { c.hidden = !(f === 'todos' || c.dataset.especie === f); });
+          var visiveis = Array.from(cartoes).filter(function (c) { return !c.hidden; }).length;
+          resultado.textContent = visiveis === 1 ? '1 animal disponível' : visiveis + ' animais disponíveis';
+        });
+      });
+
+      var menuBotao = document.querySelector('.menu-mobile');
+      var navegacao = document.querySelector('#navegacao-principal');
+      menuBotao.addEventListener('click', function () {
+        var aberto = menuBotao.getAttribute('aria-expanded') === 'true';
+        menuBotao.setAttribute('aria-expanded', String(!aberto));
+        navegacao.classList.toggle('aberto', !aberto);
+      });
+      navegacao.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          menuBotao.setAttribute('aria-expanded', 'false');
+          navegacao.classList.remove('aberto');
         });
       });
     </script>
