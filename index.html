@@ -363,6 +363,28 @@
     popup.addEventListener('click', function (e) { if (e.target === popup) popup.close(); });
   })();
 </script>
+<dialog class="popup popup-aviso" id="popup-aviso" aria-labelledby="popup-aviso-titulo">
+  <p class="aviso-selo">Antes de começar</p>
+  <h2 id="popup-aviso-titulo">Os grupos <span>não fazem resgate</span> de animais</h2>
+  <p>Os projetos <strong>Náufragos</strong> e <strong>Patinhas Unidas</strong> são voluntários e cuidam apenas dos animais que <strong>já foram abandonados</strong> no campus da UFAM. Eles <strong>não recolhem</strong> animais de outros lugares.</p>
+  <p class="aviso-lei"><strong>Abandonar animais é crime.</strong> É considerado maus-tratos (art. 32 da Lei nº 9.605/1998). Para cães e gatos, a pena é de <strong>2 a 5 anos de reclusão</strong>, multa e proibição da guarda (Lei nº 14.064/2020).</p>
+  <p class="aviso-final">Não deixe animais na UFAM. Se não puder mais cuidar do seu, procure alguém para adotá-lo com responsabilidade.</p>
+  <button type="button" class="pilula" data-fechar-aviso data-goatcounter-click="aviso-entendi">Entendi</button>
+  <a class="aviso-link" href="https://www.planalto.gov.br/ccivil_03/leis/l9605.htm" target="_blank" rel="noopener">Ler a lei</a>
+</dialog>
+<script>
+  // aviso "não fazemos resgate / abandono é crime": aparece na primeira entrada de cada visita
+  (function () {
+    var aviso = document.getElementById('popup-aviso');
+    var jaViu = false;
+    try { jaViu = sessionStorage.getItem('avisoVisto') === '1'; } catch (e) {}
+    if (!jaViu) aviso.showModal();
+    aviso.addEventListener('close', function () {
+      try { sessionStorage.setItem('avisoVisto', '1'); } catch (e) {}
+    });
+    aviso.querySelector('[data-fechar-aviso]').addEventListener('click', function () { aviso.close(); });
+  })();
+</script>
 <!-- Contador de visitas (GoatCounter): painel em https://empatinha.goatcounter.com/
      Cliques em botões com data-goatcounter-click aparecem no painel como eventos. -->
 <script data-goatcounter="https://empatinha.goatcounter.com/count"
