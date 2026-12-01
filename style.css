@@ -90,7 +90,7 @@ a {
   max-width: 1180px;
   margin-inline: auto;
   height: 72px;
-  padding: 12px clamp(18px, 4vw, 48px);
+  padding: 0px clamp(18px, 4vw, 48px);
   background: rgba(255, 255, 255, .98);
   border-bottom: 1px solid #d9ded4;
   position: sticky;
@@ -237,8 +237,8 @@ a {
   padding-top: clamp(28px, 5vw, 56px);
   padding-bottom: clamp(36px, 6vw, 72px);
   background:
-    radial-gradient(circle at 82% 38%, rgba(165, 196, 90, .22), transparent 25%),
-    radial-gradient(circle at 8% 18%, rgba(255, 116, 182, .18), transparent 30%),
+    radial-gradient(circle at 82% 38%, rgba(165, 196, 90, .22), transparent 70%),
+    radial-gradient(circle at 8% 18%, rgba(255, 116, 182, .18), transparent 70%),
     linear-gradient(135deg, #fff2f8 0%, #fff 52%, #f2f6e8 100%);
   border-bottom: 1px solid #d9ded4;
 }
