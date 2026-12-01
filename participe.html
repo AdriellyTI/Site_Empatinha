@@ -64,8 +64,8 @@
     <li><span class="num">3</span>Você envia fotos do local onde o animal vai morar.</li>
     <li><span class="num">4</span>Se tudo estiver ok, o animal é entregue e você assina o termo de responsabilidade.</li>
   </ol>
-  <!-- TODO: link do Google Forms de adoção -->
-  <a class="pilula" href="https://forms.google.com/" target="_blank" rel="noopener">Desejo adotar! <svg class="paw" aria-hidden="true"><use href="#paw"/></svg></a>
+  <!-- TODO: link do Google Forms de adoção. Ao colocar o link real no href, APAGUE o atributo data-em-breve -->
+  <a class="pilula" href="https://forms.google.com/" target="_blank" rel="noopener" data-em-breve="adoção">Desejo adotar! <svg class="paw" aria-hidden="true"><use href="#paw"/></svg></a>
 </section>
 
 <section class="miolo secao" id="ajudar">
@@ -75,8 +75,8 @@
     <article><h3>Divulgação</h3><p>Compartilhe as fichas dos animais com a comunidade UFAM para que eles encontrem um lar.</p></article>
     <article><h3>Doações</h3><p>Os maiores gastos são veterinários: vacinas, castrações e emergências.</p></article>
   </div>
-  <!-- TODO: link do Google Forms de voluntariado -->
-  <p style="margin-top:22px"><a class="pilula verde" href="https://forms.google.com/" target="_blank" rel="noopener">Quero ajudar</a></p>
+  <!-- TODO: link do Google Forms de voluntariado. Ao colocar o link real no href, APAGUE o atributo data-em-breve -->
+  <p style="margin-top:22px"><a class="pilula verde" href="https://forms.google.com/" target="_blank" rel="noopener" data-em-breve="voluntariado">Quero ajudar</a></p>
 
   <div class="aviso">
     Os grupos são voluntários, atuam apenas dentro da UFAM e <strong>não fazem resgate</strong>.
@@ -123,6 +123,38 @@
     popup.querySelector('.popup-fechar').addEventListener('click', function () { popup.close(); });
     // clicar fora da caixa fecha
     popup.addEventListener('click', function (e) { if (e.target === popup) popup.close(); });
+  })();
+</script>
+<dialog class="popup" id="popup-em-breve" aria-labelledby="popup-em-breve-titulo">
+  <button type="button" class="popup-fechar" aria-label="Fechar">&times;</button>
+  <h2 id="popup-em-breve-titulo">Em breve! 🐾</h2>
+  <p>O formulário de <strong id="em-breve-tipo">adoção</strong> ainda não está disponível. Estamos preparando tudo com as voluntárias.</p>
+  <p>Enquanto isso, você pode falar com os grupos pelo Instagram.</p>
+  <div class="popup-links">
+    <button type="button" class="pilula" data-ir-insta>Ver Instagram dos grupos</button>
+    <button type="button" class="pilula contorno" data-fechar>Fechar</button>
+  </div>
+</dialog>
+<script>
+  // botões de formulário que ainda não existem (data-em-breve) mostram o aviso "Em breve"
+  (function () {
+    var aviso = document.getElementById('popup-em-breve');
+    var tipo = document.getElementById('em-breve-tipo');
+    document.querySelectorAll('[data-em-breve]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        tipo.textContent = link.dataset.emBreve;
+        aviso.showModal();
+      });
+    });
+    aviso.querySelectorAll('.popup-fechar, [data-fechar]').forEach(function (b) {
+      b.addEventListener('click', function () { aviso.close(); });
+    });
+    aviso.addEventListener('click', function (e) { if (e.target === aviso) aviso.close(); });
+    aviso.querySelector('[data-ir-insta]').addEventListener('click', function () {
+      aviso.close();
+      document.getElementById('popup-insta').showModal();
+    });
   })();
 </script>
 </body>
