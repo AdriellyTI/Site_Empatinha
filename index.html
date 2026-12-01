@@ -73,7 +73,7 @@
           <div class="numeros">
             <div><strong>2</strong><span>grupos voluntários</span></div>
             <div><strong>2</strong><span>setores do campus</span></div>
-            <div><strong>3</strong><span>amigos esperando um lar</span></div>
+            <div><strong id="contador-amigos">8</strong><span>amigos esperando um lar</span></div>
           </div>
           <a class="pilula larga" href="#animais">Conheça os animais <span aria-hidden="true">→</span></a>
         </div>
@@ -82,6 +82,10 @@
             alt="Chico, cão branco e caramelo, sorrindo com a língua de fora">
           <img class="hero-slide" src="img/amendoim.jpeg"
             alt="Amendoim, cão marrom no corredor do campus">
+          <img class="hero-slide" src="img/bob.jpeg"
+            alt="Bob, gato laranja e branco deitado">
+          <img class="hero-slide" src="img/nina.jpeg"
+            alt="Nina, gata branca usando roupinha vinho">
         </div>
       </section>
 
@@ -95,7 +99,7 @@
           <button type="button" data-filtro="cão" aria-pressed="false">Cães</button>
           <button type="button" data-filtro="gato" aria-pressed="false">Gatos</button>
         </div>
-        <p class="resultado-filtro" aria-live="polite">3 animais disponíveis</p>
+        <p class="resultado-filtro" aria-live="polite">8 animais disponíveis</p>
 
         <!-- DADOS DE EXEMPLO: substituir pelos animais reais com autorização das voluntárias.
        Para adicionar um animal, copie um <article> inteiro. Foto em img/nome.jpeg (sem acento no nome do arquivo).
@@ -205,6 +209,171 @@
                 <use href="#paw" />
               </svg></a>
           </article>
+          <article class="animal" id="bob" data-especie="gato">
+            <div class="animal-cabecalho">
+              <h3>Bob</h3>
+              <span class="badge-especie">Gato</span>
+            </div>
+            <div class="moldura"><img src="img/bob.jpeg" alt="Foto do Bob, gato laranja e branco deitado" loading="lazy"
+                style="object-position: 30% 50%"></div>
+            <div class="tags" aria-label="Características">
+              <span>Castrado</span><span>Carinhoso</span>
+            </div>
+            <dl>
+              <div>
+                <dt>Espécie</dt>
+                <dd>Gato, macho</dd>
+              </div>
+              <div>
+                <dt>Idade</dt>
+                <dd>Aprox. 1 ano e meio</dd>
+              </div>
+              <div>
+                <dt>Setor</dt>
+                <dd>Norte</dd>
+              </div>
+              <div>
+                <dt>Castrado e vacinado</dt>
+                <dd>Castrado · vacina pelo projeto</dd>
+              </div>
+            </dl>
+            <p class="nota">Super carinhoso. Foi abandonado na UFAM. Será vacinado com custos do projeto. Responsável: Patinhas Unidas.</p>
+            <a class="pilula" href="participe.html#adotar">Quero adotar o Bob <svg class="paw" aria-hidden="true">
+                <use href="#paw" />
+              </svg></a>
+          </article>
+          <article class="animal" id="nina" data-especie="gato">
+            <div class="animal-cabecalho">
+              <h3>Nina</h3>
+              <span class="badge-especie">Gato</span>
+            </div>
+            <div class="moldura"><img src="img/nina.jpeg" alt="Foto da Nina, gata branca usando roupinha vinho" loading="lazy"
+                style="object-position: 70% 40%"></div>
+            <div class="tags" aria-label="Características">
+              <span>Castrada</span><span>Dócil</span><span>Carinhosa</span>
+            </div>
+            <dl>
+              <div>
+                <dt>Espécie</dt>
+                <dd>Gata, fêmea</dd>
+              </div>
+              <div>
+                <dt>Idade</dt>
+                <dd>Aprox. 1 ano</dd>
+              </div>
+              <div>
+                <dt>Setor</dt>
+                <dd>Norte</dd>
+              </div>
+              <div>
+                <dt>Castrado e vacinado</dt>
+                <dd>Castrada · vacina pelo projeto</dd>
+              </div>
+            </dl>
+            <p class="nota">Extremamente dócil e carinhosa. Foi abandonada na UFAM. Será vacinada com custos do projeto. Responsável: Patinhas Unidas.</p>
+            <a class="pilula" href="participe.html#adotar">Quero adotar a Nina <svg class="paw" aria-hidden="true">
+                <use href="#paw" />
+              </svg></a>
+          </article>
+          <article class="animal" id="bia" data-especie="gato">
+            <div class="animal-cabecalho">
+              <h3>Bia</h3>
+              <span class="badge-especie">Gato</span>
+            </div>
+            <div class="moldura"><img src="img/bia.jpeg" alt="Foto da Bia, gata preta e branca no gramado" loading="lazy"
+                style="object-position: 50% 45%"></div>
+            <div class="tags" aria-label="Características">
+              <span>Castrada</span><span>Dócil</span><span>Carinhosa</span>
+            </div>
+            <dl>
+              <div>
+                <dt>Espécie</dt>
+                <dd>Gata, fêmea</dd>
+              </div>
+              <div>
+                <dt>Idade</dt>
+                <dd>Aprox. 7 meses</dd>
+              </div>
+              <div>
+                <dt>Setor</dt>
+                <dd>Norte</dd>
+              </div>
+              <div>
+                <dt>Castrado e vacinado</dt>
+                <dd>Castrada · vacina pelo projeto</dd>
+              </div>
+            </dl>
+            <p class="nota">Dócil e carinhosa. Foi abandonada na UFAM. A vacinação será custeada pelo projeto. Responsável: Patinhas Unidas.</p>
+            <a class="pilula" href="participe.html#adotar">Quero adotar a Bia <svg class="paw" aria-hidden="true">
+                <use href="#paw" />
+              </svg></a>
+          </article>
+          <article class="animal" id="filhote" data-especie="gato">
+            <div class="animal-cabecalho">
+              <h3>Filhote (ainda sem nome)</h3>
+              <span class="badge-especie">Gato</span>
+            </div>
+            <div class="moldura"><img src="img/filhote.jpeg" alt="Foto da filhote, gatinha rajada de olhos verdes" loading="lazy"
+                style="object-position: 50% 30%"></div>
+            <div class="tags" aria-label="Características">
+              <span>Filhote</span><span>Dócil</span><span>Carinhosa</span>
+            </div>
+            <dl>
+              <div>
+                <dt>Espécie</dt>
+                <dd>Gata, fêmea</dd>
+              </div>
+              <div>
+                <dt>Idade</dt>
+                <dd>Aprox. 3 meses</dd>
+              </div>
+              <div>
+                <dt>Setor</dt>
+                <dd>Norte</dd>
+              </div>
+              <div>
+                <dt>Castrado e vacinado</dt>
+                <dd>Ainda não (pela idade) · o projeto custeará</dd>
+              </div>
+            </dl>
+            <p class="nota">Muito carinhosa e dócil. Foi abandonada na UFAM. Ainda não é castrada por causa da idade, mas o projeto custeará. Responsável: Patinhas Unidas.</p>
+            <a class="pilula" href="participe.html#adotar">Quero adotar a filhote <svg class="paw" aria-hidden="true">
+                <use href="#paw" />
+              </svg></a>
+          </article>
+          <article class="animal" id="mario" data-especie="gato">
+            <div class="animal-cabecalho">
+              <h3>Mário</h3>
+              <span class="badge-especie">Gato</span>
+            </div>
+            <div class="moldura"><img src="img/mario.jpeg" alt="Foto do Mário, gato branco e cinza" loading="lazy"
+                style="object-position: 60% 40%"></div>
+            <div class="tags" aria-label="Características">
+              <span>Castrado</span><span>Vermifugado</span><span>Tímido</span>
+            </div>
+            <dl>
+              <div>
+                <dt>Espécie</dt>
+                <dd>Gato, macho</dd>
+              </div>
+              <div>
+                <dt>Idade</dt>
+                <dd>Não informada</dd>
+              </div>
+              <div>
+                <dt>Setor</dt>
+                <dd>Norte</dd>
+              </div>
+              <div>
+                <dt>Castrado e vacinado</dt>
+                <dd>Castrado · vacina pelo projeto</dd>
+              </div>
+            </dl>
+            <p class="nota">Dócil e tímido, adora ficar em cima do armário! Foi abandonado na UFAM. Já vermifugado; será vacinado com custos do projeto. Responsável: Patinhas Unidas.</p>
+            <a class="pilula" href="participe.html#adotar">Quero adotar o Mário <svg class="paw" aria-hidden="true">
+                <use href="#paw" />
+              </svg></a>
+          </article>
         </div>
 
         <p class="dica"><svg class="paw" aria-hidden="true">
@@ -296,6 +465,10 @@
         resultado.textContent = n === 1 ? '1 animal disponível' : n + ' animais disponíveis';
       }
       atualizarContagem();
+
+      // número "amigos esperando um lar" do topo = cards não adotados
+      document.getElementById('contador-amigos').textContent =
+        Array.from(cartoes).filter(function (c) { return !c.hasAttribute('data-adotado'); }).length;
 
       // botão "Compartilhar no WhatsApp" em cada card
       var enderecoSite = location.href.split('#')[0];
